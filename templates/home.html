@@ -1,0 +1,338 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+
+<style>
+
+:root {
+    --bg-main: #fdecec;
+    --text-dark: #3e2524;
+    --text-light: #6b4a4a;
+    --accent: #cc7f7f;
+    --accent-dark: #a74c4c;
+    --card-bg: #ffffff;
+    --soft-bg: rgba(204, 127, 127, 0.08);
+}
+
+
+body {
+    background: linear-gradient(to bottom, #fdecec, #ffffff);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+}
+
+
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 5%;
+    margin-top: 20px;
+    background: var(--bg-main);
+}
+
+.hero-text {
+    width: 50%;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(180deg, #f5cdcd, #a74c4c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    margin: 15px 0;
+    font-size: 17px;
+    color: var(--text-light);
+}
+
+
+.hero-img {
+    position: relative;
+}
+
+.hero-img img {
+    width: 430px;
+    filter: drop-shadow(0 10px 25px rgba(93, 39, 38, 0.25));
+}
+ 
+/* PRODUCTS */
+.section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    text-align: center;
+    margin-top: 60px;
+}
+
+.product-card {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(93, 39, 38, 0.12);
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.add-btn a {
+    background: var(--accent);
+    padding: 6px 14px;
+    color: white;
+    border-radius: 20px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.add-btn a:hover {
+    background: var(--accent-dark);
+}
+
+
+#gallery {
+    background: var(--soft-bg);
+    padding: 60px 0;
+    margin-top: 60px;
+    border-radius: 20px;
+}
+
+.gallery-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 30px;
+}
+
+.gallery-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.gallery-item {
+    width: 180px;
+    height: 180px;
+    background: var(--card-bg);
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(93, 39, 38, 0.15);
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-item:hover {
+    transform: translateY(-6px);
+}
+
+.gallery-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    transition: 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+
+.about-box {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 5%;
+    margin-top: 60px;
+}
+
+.about-text {
+    width: 55%;
+}
+
+.about-text h2 {
+    color: var(--accent-dark);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+.about-img {
+    margin-left: 80px;
+}
+
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(90deg, #cc7f7f, #a74c4c);
+    color: white;
+    margin-top: 40px;
+}
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero-section" style="display:flex;align-items:center;justify-content:space-between;padding:80px 5%;background:#fdecec;overflow:hidden;">
+
+    <div class="hero-text" style="width:50%;">
+        <h1 style="font-size:48px;font-weight:700;">
+            Where Fragrance<br>Becomes Elegance
+        </h1>
+        <p style="margin-top:15px;font-size:17px;color:#6b4a4a;">
+            A gentle balance of nature and luxury — experience<br>
+            the essence of true beauty with our finest perfumes.
+        </p>
+    </div>
+
+    <div class="hero-img" style="position:relative;width:50%;height:520px;">
+
+        <!-- PERFUME BOTTLE -->
+        <img src="{{ url_for('static', filename='images/1 (1).png') }}"
+             style="
+             position:absolute;
+             left:50%;
+             top:50%;
+             transform:translate(-50%,-50%);
+             max-width:420px;
+             z-index:2;
+             ">
+
+        <!-- FLOWER BACKGROUND -->
+        <img src="{{ url_for('static', filename='images/flower.png') }}"
+             style="
+             position:absolute;
+             right:-160px;
+             bottom:-120px;
+             max-width:450px;
+             opacity:0.9;
+             z-index:1;
+             ">
+    </div>
+
+</div>
+
+
+<h2 class="section-title text-center">Our Featured Perfumes</h2>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        {% for item in items %}
+        <div class="col-6 col-sm-4 col-md-3 mb-4"> 
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="{{ item.product_picture }}" class="product-img">
+                </div>
+
+                <h6 class="product-name mt-3 text-truncate">{{ item.product_name }}</h6>
+
+                <div class="row mt-2 align-items-center price-row">
+                    <div class="col">
+                        <h5 class="product-price">$ {{ item.current_price }}</h5>
+                        <strike class="text-muted">$ {{ item.previous_price }}</strike>
+                    </div>
+                    <div class="col text-end">
+                        <a href="/add-to-cart/{{ item.id }}" class="btn btn-sm btn-primary">Add</a>
+                    </div>
+                </div>
+
+                <p class="mt-2 text-muted stock-text">{{ item.in_stock }} items left</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+<!-- GALLERY SECTION  -->
+<section id="gallery">
+    <h2 class="gallery-title">Gallery</h2>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume1.png') }}" alt="perfume 1">
+        </div>
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume2.png') }}" alt="perfume 2">
+        </div>
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume3.png') }}" alt="perfume 3">
+        </div>
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume4.png') }}" alt="perfume 4">
+        </div>
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume5.png') }}" alt="perfume 5">
+        </div>
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume6.png') }}" alt="perfume 6">
+        </div>
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume7.png') }}" alt="perfume 7">
+        </div>
+
+        <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/perfume8.png') }}" alt="perfume 8">
+        </div>
+
+         <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/7.png') }}" alt="perfume 8">
+        </div>
+
+         <div class="gallery-item">
+            <img src="{{ url_for('static', filename='images/8.png') }}" alt="perfume 8">
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about" class="about-section">
+    <div class="about-text">
+        <h2>About Our Perfume Store</h2>
+        <p>
+            At our perfume shop, we believe every scent tells a story. Explore our curated collection of perfumes and find the fragrance that defines you. Elegance, quality, and passion in every bottle
+        </p>
+    </div>
+    <div class="about-img">
+        <img src="{{ url_for('static', filename='images/watercolor-perfume-with-flowers-illustration-ai-generative-png.png') }}" alt="Perfume Illustration">
+    </div>
+</div>
+
+
+
+
+{% endblock %}
+
+

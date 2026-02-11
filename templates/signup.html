@@ -1,0 +1,43 @@
+{% extends 'forms.html' %}
+
+{% block title %} Sign Up {% endblock %}
+
+{% block body %}
+<section class="base">
+    <div class="base-content">
+        <div class="form">
+            <h3>Create an account to shop</h3>
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="email">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                </div>
+
+                <div class="name">
+                    <label>User Name</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="password">
+                    <label>Password</label>
+                    {{ form.password1 }}
+                </div>
+
+                <div class="password">
+                    <label>Confirm Password</label>
+                    {{ form.password2 }}
+                </div>
+
+                <div class="buttons">
+                    <a href="/login">Login</a>
+                    {{ form.submit() }}
+                </div>
+            </form>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

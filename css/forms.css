@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS & JS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.min.js"></script>
+
+    <script src="https://kit.fontawesome.com/e24507d923.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+
+    <title>Perfume | {% block title %} {% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* BODY */
+        body {
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* BACKGROUND IMAGE */
+        .base {
+            width: 100%;
+            min-height: 100vh;
+            background-image: url("/static/images/beautiful-cloudscape.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CONTAINER */
+        .base .base-content {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* FORM CARD */
+        .base .base-content .form {
+            width: 380px;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .base .base-content .form h3{
+            color: #1a1a1a;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .base .base-content .email,
+        .base .base-content .password,
+        .base .base-content .name{
+            text-align:center;
+            margin-top: 18px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .base .base-content .form input{
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px 15px;
+            font-size: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.15);
+            background: rgba(255,255,255,0.7);
+            outline: none;
+            transition: 0.2s ease-in-out;
+            color: #333;
+        }
+
+        .base .base-content .form input:focus{
+            border-color: #6c63ff;
+            background: white;
+            box-shadow: 0px 0px 6px rgba(108, 99, 255, 0.5);
+        }
+
+        .base .base-content .form .buttons{
+            margin-top: 25px;
+        }
+
+        .base .base-content .form .buttons input,
+        .base .base-content .form .buttons a{
+            display: inline-block;
+            margin: 6px;
+            padding: 10px 25px;
+            background: #000;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            border: none;
+            transition: 0.25s ease;
+        }
+
+        .base .base-content .form .buttons input:hover,
+        .base .base-content .form .buttons a:hover{
+            background: #333;
+            font-size: 15px;
+        }
+
+        /* فلش مسیج وسط بالای صفحه */
+        .flash-box {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99999;
+            width: auto;
+            max-width: 400px;
+        }
+
+        .flash-box .flash-message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #badbcc;
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .flash-message.success {
+            background: #d1e7dd;
+            color: #0f5132;
+            border-color: #badbcc;
+        }
+
+        .flash-message.error {
+            background: #f8d7da;
+            color: #842029;
+            border-color: #f5c2c7;
+        }
+
+        .flash-message.warning {
+            background: #fff3cd;
+            color: #664d03;
+            border-color: #ffecb5;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- فلش مسیج‌ها -->
+    <div class="flash-box">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+
+    {% block body %}
+    {% endblock %}
+
+    <!-- محو شدن خودکار پیام‌ها بعد از 3 ثانیه -->
+    <script>
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.flash-box .flash-message');
+            alerts.forEach(alert => alert.remove());
+        }, 3000);
+    </script>
+
+</body>
+</html>
